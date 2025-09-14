@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .form-container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    table {
+      margin-top: 40px;
+      border-collapse: collapse;
+      width: 90%;
+      max-width: 1000px;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f4f4f4;
+      font-weight: bold;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>STUDENT FORM</h1>
+
+  <div class="form-container">
+    <form id="studentForm">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Enter your name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input id="age" type="number" placeholder="Enter your age" min="1" required>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course</label>
+        <select id="course" required>
+          <option value="">SELECT</option>
+          <option>AIDS</option>
+          <option>CSE</option>
+          <option>IT</option>
+          <option>CYBER SECURITY</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="Enter your email" required>
+      </div>
+
+      <button type="button" onclick="saved()">SAVE</button>
+    </form>
+  </div>
+
+  <table id="details">
+    <tr>
+      <th>NAME</th>
+      <th>AGE</th>
+      <th>COURSE</th>
+      <th>GENDER</th>
+      <th>E-MAIL</th>
+      <th>ACTION</th>
+    </tr>
+  </table>
+
+  <script>
+    function saved() {
+      const name = document.getElementById("name").value.trim();
+      const age = parseInt(document.getElementById("age").value.trim());
+      const email = document.getElementById("email").value.trim();
+      const course = document.getElementById("course").value;
+      const genderInput = document.querySelector('input[name="gender"]:checked');
+      const gender = genderInput ? genderInput.value : "";
+
+      if (!name || !age || age <= 0 || !email || !course || !gender) {
+        alert("Please fill out all fields correctly.");
+        return;
+      }
+
+      const table = document.getElementById("details");
+      const row = table.insertRow();
+
+      row.insertCell(0).textContent = name;
+      row.insertCell(1).textContent = age;
+      row.insertCell(2).textContent = course;
+      row.insertCell(3).textContent = gender;
+      row.insertCell(4).textContent = email;
+
+      const actionCell = row.insertCell(5);
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "DELETE";
+      delBtn.className = "delete-btn";
+      delBtn.onclick = function () {
+        table.deleteRow(row.rowIndex);
+      };
+      actionCell.appendChild(delBtn);
+
+      document.getElementById("studentForm").reset();
+    }
+  </script>
+
+</body>
+</html>
